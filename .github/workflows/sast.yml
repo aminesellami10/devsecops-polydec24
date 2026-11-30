@@ -6,8 +6,6 @@ on:
 
 jobs:
   sast:
-    runs-on:
-    steps:
       runs-on: ubuntu-latest
       steps:
         - name: 📥 checkout code
