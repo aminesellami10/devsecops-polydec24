@@ -1,0 +1,16 @@
+name: SAST
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  sast:
+    runs-on:
+    steps:
+      runs-on: ubuntu-latest
+      steps:
+        - name: 📥 checkout code
+          uses: actions/checkout@v4
+        - name: 🔥 Bearer SAST
+          uses: bearer/bearer-action@v2
