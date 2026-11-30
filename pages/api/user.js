@@ -1,9 +1,12 @@
-// This file contains intentional security vulnerabilities for testing purposes
-// DO NOT use this code in production
-
 import { Client } from 'pg';
 
 export default async function handler(req, res) {
+  const userId = Number(req.query.id);
+
+  if (!Number.isInteger(userId) || userId <= 0) {
+    return res.status(400).json({ error: 'Invalid user id' });
+  }
+
   const client = new Client({
     host: process.env.DB_HOST,
     database: process.env.DB_NAME,
@@ -12,12 +15,6 @@ export default async function handler(req, res) {
   });
 
   await client.connect();
-
-  // VULNERABILITY: SQL Injection - user input directly concatenated into query
-  const userId = req.query.id;
-  
-  try {
-      const userId = req.query.id;
 
   try {
     const result = await client.query('SELECT * FROM users WHERE id = $1', [userId]);
