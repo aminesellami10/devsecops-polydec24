@@ -1,0 +1,21 @@
+name: Build and Test
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 checkout code
+        uses: actions/checkout@v4
+
+      - name: 📦 Install dependecies
+        uses: npm ci
+
+      - name: 🔨 Build
+        uses: npm run build
+
+      -name: 🧪 Test
+        uses: npm test
